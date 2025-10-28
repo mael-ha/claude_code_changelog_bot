@@ -1,0 +1,16 @@
+[Unit]
+Description=Claude Code Changelog Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/code/claude_code_changelog_bot
+ExecStart=/usr/bin/python3 /root/code/claude_code_changelog_bot/bot.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
